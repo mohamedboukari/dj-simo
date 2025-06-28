@@ -2,8 +2,101 @@
 
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+// Zod validation schema
+const contactFormSchema = z.object({
+  name: z
+    .string()
+    .min(2, 'Le nom doit contenir au moins 2 caractères')
+    .max(50, 'Le nom ne peut pas dépasser 50 caractères')
+    .regex(
+      /^[a-zA-ZÀ-ÿ\s-']+$/,
+      'Le nom ne peut contenir que des lettres, espaces, tirets et apostrophes'
+    ),
+  email: z
+    .string()
+    .email('Veuillez entrer une adresse email valide')
+    .min(1, "L'email est requis"),
+  phone: z
+    .string()
+    .regex(
+      /^(?:(?:\+33|0)[1-9](?:[-.\s]?\d{2}){4})$/,
+      'Veuillez entrer un numéro de téléphone français valide (ex: 06.12.34.56.78)'
+    )
+    .optional()
+    .or(z.literal('')),
+  eventType: z
+    .enum(['mariage', 'anniversaire', 'entreprise', 'autre'], {
+      errorMap: () => ({
+        message: "Veuillez sélectionner un type d'événement",
+      }),
+    })
+    .optional()
+    .or(z.literal('')),
+  message: z
+    .string()
+    .min(10, 'Le message doit contenir au moins 10 caractères')
+    .max(1000, 'Le message ne peut pas dépasser 1000 caractères')
+    .optional()
+    .or(z.literal('')),
+});
+
+type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export default function ContactSection() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    'idle' | 'success' | 'error'
+  >('idle');
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+    watch,
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      eventType: '',
+      message: '',
+    },
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    try {
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        setSubmitStatus('success');
+        reset(); // Reset form using React Hook Form
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (error) {
+      console.error('Error sending email:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section
       id='contact'
@@ -82,42 +175,172 @@ export default function ContactSection() {
             className='glass-morphism p-6 rounded-2xl'
           >
             <h3 className='text-xl font-bold mb-4'>Demande de Devis</h3>
-            <form className='space-y-4'>
-              <input
-                type='text'
-                placeholder='Nom & Prénom'
-                className='w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-pink-400'
-              />
-              <input
-                type='email'
-                placeholder='Email'
-                className='w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-pink-400'
-              />
-              <input
-                type='tel'
-                placeholder='Téléphone'
-                className='w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-pink-400'
-              />
-              <select className='w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-pink-400'>
-                <option value=''>Type d&apos;événement</option>
-                <option value='mariage'>Mariage</option>
-                <option value='anniversaire'>Anniversaire</option>
-                <option value='entreprise'>Événement d&apos;entreprise</option>
-                <option value='autre'>Autre</option>
-              </select>
-              <textarea
-                placeholder='Détails de votre événement'
-                rows={4}
-                className='w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg focus:outline-none focus:border-pink-400'
-              ></textarea>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type='submit'
-                className='w-full bg-gradient-to-r from-pink-500 to-cyan-500 py-3 rounded-lg font-semibold'
+
+            {submitStatus === 'success' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className='mb-4 p-4 bg-green-500/20 border border-green-500/30 rounded-lg text-green-300'
               >
-                Envoyer la Demande
+                ✅ Votre demande a été envoyée avec succès ! DJ Simo vous
+                contactera rapidement.
+              </motion.div>
+            )}
+
+            {submitStatus === 'error' && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className='mb-4 p-4 bg-red-500/20 border border-red-500/30 rounded-lg text-red-300'
+              >
+                ❌ Une erreur s&apos;est produite. Veuillez réessayer ou
+                contactez directement DJ Simo.
+              </motion.div>
+            )}
+
+            <form className='space-y-4' onSubmit={handleSubmit(onSubmit)}>
+              <div>
+                <input
+                  type='text'
+                  {...register('name')}
+                  placeholder='Nom & Prénom *'
+                  className={`w-full px-4 py-3 bg-white/10 border rounded-lg focus:outline-none transition-colors ${
+                    errors.name
+                      ? 'border-red-400 focus:border-red-400'
+                      : 'border-white/20 focus:border-pink-400'
+                  }`}
+                />
+                {errors.name && (
+                  <p className='mt-1 text-sm text-red-400'>
+                    {errors.name.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <input
+                  type='email'
+                  {...register('email')}
+                  placeholder='Email *'
+                  className={`w-full px-4 py-3 bg-white/10 border rounded-lg focus:outline-none transition-colors ${
+                    errors.email
+                      ? 'border-red-400 focus:border-red-400'
+                      : 'border-white/20 focus:border-pink-400'
+                  }`}
+                />
+                {errors.email && (
+                  <p className='mt-1 text-sm text-red-400'>
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <input
+                  type='tel'
+                  {...register('phone')}
+                  placeholder='Téléphone (ex: 06.12.34.56.78)'
+                  className={`w-full px-4 py-3 bg-white/10 border rounded-lg focus:outline-none transition-colors ${
+                    errors.phone
+                      ? 'border-red-400 focus:border-red-400'
+                      : 'border-white/20 focus:border-pink-400'
+                  }`}
+                />
+                {errors.phone && (
+                  <p className='mt-1 text-sm text-red-400'>
+                    {errors.phone.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <select
+                  {...register('eventType')}
+                  className={`w-full px-4 py-3 bg-white/10 border rounded-lg focus:outline-none transition-colors ${
+                    errors.eventType
+                      ? 'border-red-400 focus:border-red-400'
+                      : 'border-white/20 focus:border-pink-400'
+                  }`}
+                >
+                  <option value=''>Type d&apos;événement</option>
+                  <option value='mariage'>Mariage</option>
+                  <option value='anniversaire'>Anniversaire</option>
+                  <option value='entreprise'>
+                    Événement d&apos;entreprise
+                  </option>
+                  <option value='autre'>Autre</option>
+                </select>
+                {errors.eventType && (
+                  <p className='mt-1 text-sm text-red-400'>
+                    {errors.eventType.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <textarea
+                  {...register('message')}
+                  placeholder="Détails de votre événement (date, nombre d'invités, lieu, etc.)"
+                  rows={4}
+                  className={`w-full px-4 py-3 bg-white/10 border rounded-lg focus:outline-none transition-colors resize-none ${
+                    errors.message
+                      ? 'border-red-400 focus:border-red-400'
+                      : 'border-white/20 focus:border-pink-400'
+                  }`}
+                ></textarea>
+                {errors.message && (
+                  <p className='mt-1 text-sm text-red-400'>
+                    {errors.message.message}
+                  </p>
+                )}
+                <p className='mt-1 text-xs text-gray-400'>
+                  {watch('message')?.length || 0}/1000 caractères
+                </p>
+              </div>
+
+              <motion.button
+                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+                type='submit'
+                disabled={isSubmitting}
+                className={`w-full py-3 rounded-lg font-semibold transition-all ${
+                  isSubmitting
+                    ? 'bg-gray-500 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-pink-500 to-cyan-500 hover:from-pink-600 hover:to-cyan-600'
+                }`}
+              >
+                {isSubmitting ? (
+                  <span className='flex items-center justify-center'>
+                    <svg
+                      className='animate-spin -ml-1 mr-3 h-5 w-5 text-white'
+                      xmlns='http://www.w3.org/2000/svg'
+                      fill='none'
+                      viewBox='0 0 24 24'
+                    >
+                      <circle
+                        className='opacity-25'
+                        cx='12'
+                        cy='12'
+                        r='10'
+                        stroke='currentColor'
+                        strokeWidth='4'
+                      ></circle>
+                      <path
+                        className='opacity-75'
+                        fill='currentColor'
+                        d='M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z'
+                      ></path>
+                    </svg>
+                    Envoi en cours...
+                  </span>
+                ) : (
+                  'Envoyer la Demande'
+                )}
               </motion.button>
+
+              <p className='text-xs text-gray-400 text-center'>
+                * Champs obligatoires
+              </p>
             </form>
           </motion.div>
         </div>
