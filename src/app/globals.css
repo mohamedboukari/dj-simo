@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* DJ Simo Brand Colors - inspired by the logo */
+  --primary-pink: #ff1f7d;
+  --primary-cyan: #00ffff;
+  --primary-yellow: #ffff00;
+  --primary-purple: #8a2be2;
+  --primary-orange: #ff8c00;
+  --primary-blue: #0080ff;
+
+  /* Gradient variations */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #ff1f7d 0%,
+    #00ffff 25%,
+    #ffff00 50%,
+    #8a2be2 75%,
+    #ff8c00 100%
+  );
+  --gradient-secondary: linear-gradient(45deg, #0080ff 0%, #ff1f7d 100%);
+
+  /* Dark theme */
+  --background: #0a0a0a;
+  --background-secondary: #1a1a1a;
+  --foreground: #ffffff;
+  --foreground-muted: #a1a1a1;
+
+  /* Accent colors */
+  --accent: #ff1f7d;
+  --accent-foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+
+  /* Custom color palette */
+  --color-primary-pink: var(--primary-pink);
+  --color-primary-cyan: var(--primary-cyan);
+  --color-primary-yellow: var(--primary-yellow);
+  --color-primary-purple: var(--primary-purple);
+  --color-primary-orange: var(--primary-orange);
+  --color-primary-blue: var(--primary-blue);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: hsl(var(--border));
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-cyan);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Neon glow effect */
+.neon-glow {
+  box-shadow: 0 0 20px var(--primary-pink), 0 0 40px var(--primary-pink),
+    0 0 60px var(--primary-pink);
+}
+
+/* Glass morphism */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
