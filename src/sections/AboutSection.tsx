@@ -5,7 +5,7 @@ import { Headphones, Music, Star } from 'lucide-react';
 
 export default function AboutSection() {
   const stats = [
-    { icon: Headphones, title: '10+ Années', subtitle: "d'Expérience" },
+    { icon: Headphones, title: '5+ Années', subtitle: "d'Expérience" },
     { icon: Music, title: '500+', subtitle: 'Événements Réalisés' },
     { icon: Star, title: '100%', subtitle: 'Clients Satisfaits' },
   ];

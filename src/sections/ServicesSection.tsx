@@ -26,7 +26,7 @@ export default function ServicesSection() {
       icon: Mic,
       title: 'Animation Complète',
       description:
-        'Sonorisation, éclairage, micro-animtion et ambiance garantie',
+        'Sonorisation, éclairage, micro-animation et ambiance garantie',
     },
   ];
 

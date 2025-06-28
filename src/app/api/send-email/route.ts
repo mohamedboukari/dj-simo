@@ -348,8 +348,8 @@ export async function POST(request: NextRequest) {
               <a href="tel:${phone}" class="btn">📞 Appeler le client</a>
               <a href="mailto:${email}" class="btn">📧 Répondre par email</a>
             </div>
-            
-            <p style="color: #666; font-size: 0.9rem; margin-top: 25px;">
+    
+             <p style="color: #666; font-size: 0.9rem; margin-top: 25px;">
               💡 <strong>Conseil :</strong> Répondez rapidement avec un devis personnalisé pour augmenter vos chances de succès !
             </p>
           </div>
@@ -372,7 +372,7 @@ export async function POST(request: NextRequest) {
 
     const data = await resend.emails.send({
       from: 'DJ Simo <onboarding@resend.dev>',
-      to: ['djsimoz@outlook.fr'],
+      to: ['zaghdoudisabri17@gmail.com'],
       subject: `🎵 Nouvelle demande de devis - ${eventType || 'Événement'} - ${name || 'Client'}`,
       html: emailTemplate,
     });

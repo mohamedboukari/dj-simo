@@ -8,6 +8,7 @@ import HeroSection from '../sections/HeroSection';
 import AboutSection from '../sections/AboutSection';
 import ServicesSection from '../sections/ServicesSection';
 import GallerySection from '../sections/GallerySection';
+import TestimonialsSection from '../sections/TestimonialsSection';
 import ContactSection from '../sections/ContactSection';
 import Footer from '../sections/Footer';
 import VideoModal from '../sections/VideoModal';
@@ -29,6 +30,7 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <ServicesSection />
+      <TestimonialsSection />
       <GallerySection onVideoSelect={handleVideoSelect} />
       <ContactSection />
       <Footer />

@@ -6,6 +6,13 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TikTokIcon,
+  YouTubeIcon,
+} from '../assets/icons';
+import Image from 'next/image';
 
 // Zod validation schema
 const contactFormSchema = z.object({
@@ -165,6 +172,76 @@ export default function ContactSection() {
                     </p>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <div className='glass-morphism p-6 rounded-2xl'>
+              <h3 className='text-2xl font-bold mb-6 gradient-text'>
+                Suivez DJ Simo
+              </h3>
+
+              <div className='space-y-4'>
+                <p className='text-gray-300 mb-4'>
+                  Découvrez mon univers musical et mes dernières performances :
+                </p>
+
+                <div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+                  <a
+                    href='https://www.facebook.com/people/DJ-Simo/61556069341465/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center space-x-3 p-3 bg-white/5 hover:bg-white/10 rounded-lg transition-all duration-300 border border-white/10 hover:border-pink-400/50'
+                  >
+                    <FacebookIcon className='text-blue-500' size={24} />
+                    <span className='font-medium'>Facebook</span>
+                  </a>
+
+                  <a
+                    href='https://www.instagram.com/dj.simo90/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center space-x-3 p-3 bg-white/5 hover:bg-white/10 rounded-lg transition-all duration-300 border border-white/10 hover:border-pink-400/50'
+                  >
+                    <InstagramIcon className='text-pink-500' size={24} />
+                    <span className='font-medium'>Instagram</span>
+                  </a>
+
+                  <a
+                    href='https://www.tiktok.com/@dj.simo90'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center space-x-3 p-3 bg-white/5 hover:bg-white/10 rounded-lg transition-all duration-300 border border-white/10 hover:border-pink-400/50'
+                  >
+                    <TikTokIcon className='text-white' size={24} />
+                    <span className='font-medium'>TikTok</span>
+                  </a>
+
+                  <a
+                    href='https://www.youtube.com/channel/UCczAET-TsgDpm_6BmoVHQKA'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center space-x-3 p-3 bg-white/5 hover:bg-white/10 rounded-lg transition-all duration-300 border border-white/10 hover:border-pink-400/50'
+                  >
+                    <YouTubeIcon className='text-red-500' size={24} />
+                    <span className='font-medium'>YouTube</span>
+                  </a>
+                </div>
+
+                <a
+                  href='https://linkaband.com/simo-1'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='flex items-center justify-center space-x-3 p-3 bg-gradient-to-r from-pink-500/20 to-cyan-500/20 hover:from-pink-500/30 hover:to-cyan-500/30 rounded-lg transition-all duration-300 border border-pink-400/30 hover:border-pink-400/50 mt-4'
+                >
+                  <Image
+                    src='/lkb-min-color.png'
+                    alt='LinkaBand'
+                    className='w-6 h-6 object-contain'
+                    width={24}
+                    height={24}
+                  />
+                  <span className='font-medium'>Profil LinkaBand</span>
+                </a>
               </div>
             </div>
           </motion.div>
