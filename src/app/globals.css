@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   /* DJ Simo Brand Colors - inspired by the logo */
@@ -96,7 +96,9 @@ body {
 
 /* Neon glow effect */
 .neon-glow {
-  box-shadow: 0 0 20px var(--primary-pink), 0 0 40px var(--primary-pink),
+  box-shadow:
+    0 0 20px var(--primary-pink),
+    0 0 40px var(--primary-pink),
     0 0 60px var(--primary-pink);
 }
 

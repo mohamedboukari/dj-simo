@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
 // Import all section components
-import Navigation from "../sections/Navigation";
-import HeroSection from "../sections/HeroSection";
-import AboutSection from "../sections/AboutSection";
-import ServicesSection from "../sections/ServicesSection";
-import GallerySection from "../sections/GallerySection";
-import ContactSection from "../sections/ContactSection";
-import Footer from "../sections/Footer";
-import VideoModal from "../sections/VideoModal";
+import Navigation from '../sections/Navigation';
+import HeroSection from '../sections/HeroSection';
+import AboutSection from '../sections/AboutSection';
+import ServicesSection from '../sections/ServicesSection';
+import GallerySection from '../sections/GallerySection';
+import ContactSection from '../sections/ContactSection';
+import Footer from '../sections/Footer';
+import VideoModal from '../sections/VideoModal';
 
 export default function Home() {
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -24,7 +24,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
+    <div className='min-h-screen bg-black text-white overflow-x-hidden'>
       <Navigation />
       <HeroSection />
       <AboutSection />
