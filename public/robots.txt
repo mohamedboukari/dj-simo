@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://dj-simo.fr/sitemap.xml
+Sitemap: https://djsimo.fr/sitemap.xml
 
 # Block crawling of specific directories
 Disallow: /api/
