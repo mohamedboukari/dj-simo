@@ -5,6 +5,7 @@ import { useState } from 'react';
 // Import all section components
 import Navigation from '../sections/Navigation';
 import HeroSection from '../sections/HeroSection';
+import UpcomingEventSection from '../sections/UpcomingEventSection';
 import AboutSection from '../sections/AboutSection';
 import ServicesSection from '../sections/ServicesSection';
 import GallerySection from '../sections/GallerySection';
@@ -28,6 +29,7 @@ export default function Home() {
     <div className='min-h-screen bg-black text-white overflow-x-hidden'>
       <Navigation />
       <HeroSection />
+      <UpcomingEventSection />
       <AboutSection />
       <ServicesSection />
       <TestimonialsSection />
