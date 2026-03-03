@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function GET() {
+  const resend = new Resend(process.env.RESEND_API_KEY);
   try {
     // Sample data for testing
     const sampleData = {
@@ -237,7 +236,7 @@ export async function GET() {
           <div class="footer">
             <p><strong>DJ SIMO - EI ZAGHDOUDI SABRI</strong></p>
             <p>📍 Vosges, Territoire de Belfort, Doubs, Alsace</p>
-            <p>📞 06.29.80.94.60 | 📧 djsimoz@outlook.fr</p>
+            <p>📞 06.35.40.88.71 | 📧 djsimoz@outlook.fr</p>
             
             <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
               <p style="font-size: 0.8rem; opacity: 0.8;">

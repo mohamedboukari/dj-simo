@@ -38,9 +38,7 @@ const contactFormSchema = z.object({
     .or(z.literal('')),
   eventType: z
     .enum(['mariage', 'anniversaire', 'entreprise', 'autre'], {
-      errorMap: () => ({
-        message: "Veuillez sélectionner un type d'événement",
-      }),
+      message: "Veuillez sélectionner un type d'événement",
     })
     .optional()
     .or(z.literal('')),
@@ -140,10 +138,10 @@ export default function ContactSection() {
                   <div>
                     <p className='font-semibold'>Téléphone</p>
                     <a
-                      href='tel:0629809460'
+                      href='tel:0635408871'
                       className='text-cyan-400 hover:text-cyan-300'
                     >
-                      06.29.80.94.60
+                      06.35.40.88.71
                     </a>
                   </div>
                 </div>

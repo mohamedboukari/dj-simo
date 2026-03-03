@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Clock, Sparkles, Phone } from 'lucide-react';
+import { Calendar, MapPin, Clock, Sparkles } from 'lucide-react';
 
-export default function UpcomingEventSection() {
+export default function CompletedEventSection() {
   return (
     <section className='relative py-20 px-4 overflow-hidden bg-gradient-to-b from-black via-orange-900/20 to-black'>
       <div className='max-w-5xl mx-auto'>
@@ -29,7 +29,7 @@ export default function UpcomingEventSection() {
           </motion.div>
           <h2 className='text-5xl md:text-6xl font-bold mb-4'>
             <span className='bg-gradient-to-r from-orange-500 via-red-500 to-purple-600 bg-clip-text text-transparent'>
-              Prochain Événement
+              Dernier Événement
             </span>
           </h2>
           <p className='text-2xl md:text-3xl font-bold text-orange-400 mb-2'>
@@ -169,27 +169,15 @@ export default function UpcomingEventSection() {
             </motion.div>
           </div>
 
-          {/* CTA Button */}
+          {/* Past event message */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
             className='text-center mt-10'
           >
-            <p className='text-gray-300 text-sm mb-4'>
-              📞 N&apos;oubliez pas de réserver !
-            </p>
-            <motion.a
-              href='tel:0745257823'
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className='inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-orange-500 via-red-600 to-purple-600 rounded-full font-bold text-lg text-white shadow-lg hover:shadow-orange-500/50 transition-all duration-300'
-            >
-              <Phone className='w-6 h-6' />
-              07.45.25.78.23
-            </motion.a>
-            <p className='text-gray-400 text-xs mt-3'>
-              Restaurant Bar Entre Nous
+            <p className='text-orange-300 font-semibold'>
+              ✅ Événement réalisé — Merci à tous ceux qui sont venus !
             </p>
           </motion.div>
         </motion.div>
