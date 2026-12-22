@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Heart, Users, Calendar, Mic } from 'lucide-react';
+import { Heart, Users, Calendar, Sparkles, UtensilsCrossed } from 'lucide-react';
 
 export default function ServicesSection() {
   const services = [
@@ -23,42 +23,42 @@ export default function ServicesSection() {
         "Soirées d'entreprise, lancements de produits, team building",
     },
     {
-      icon: Mic,
+      icon: UtensilsCrossed,
+      title: 'Bars & Restaurants',
+      description:
+        'Soirées à thème et ambiance musicale pour vos clients, toute la soirée',
+    },
+    {
+      icon: Sparkles,
       title: 'Animation Complète',
       description:
-        'Sonorisation, éclairage, micro-animation et ambiance garantie',
+        "Sonorisation, éclairage, machine à fumée et jets d'étincelles, ambiance garantie",
     },
   ];
 
   return (
     <section id='services' className='py-20 px-4 bg-gray-900/50'>
       <div className='max-w-6xl mx-auto'>
-        <motion.div
+        <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className='text-center mb-16'
+          className='text-4xl md:text-5xl font-bold text-center mb-16 gradient-text'
         >
-          <h2 className='text-4xl md:text-5xl font-bold gradient-text mb-6'>
-            Mes Services
-          </h2>
-          <p className='text-xl text-gray-300'>
-            Une animation complète pour tous vos événements
-          </p>
-        </motion.div>
-
-        <div className='grid md:grid-cols-2 lg:grid-cols-4 gap-6'>
+          Mes Prestations
+        </motion.h2>
+        <div className='grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8'>
           {services.map((service, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className='glass-morphism p-6 rounded-2xl text-center'
+              transition={{ delay: index * 0.1 }}
+              whileHover={{ scale: 1.05, rotateY: 5 }}
+              className='glass rounded-2xl p-8 text-center hover:shadow-2xl hover:shadow-pink-500/20 transition-all duration-300'
             >
-              <service.icon className='w-12 h-12 mx-auto mb-4 text-cyan-400' />
-              <h3 className='text-xl font-bold mb-3'>{service.title}</h3>
-              <p className='text-gray-400 text-sm'>{service.description}</p>
+              <service.icon className='w-16 h-16 mx-auto mb-6 text-pink-400' />
+              <h3 className='text-2xl font-bold mb-4'>{service.title}</h3>
+              <p className='text-gray-300'>{service.description}</p>
             </motion.div>
           ))}
         </div>
