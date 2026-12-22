@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Heart, Users, Calendar, Mic } from 'lucide-react';
+import { Heart, Users, Calendar, Sparkles, UtensilsCrossed } from 'lucide-react';
 
 export default function ServicesSection() {
   const services = [
@@ -23,10 +23,16 @@ export default function ServicesSection() {
         "Soirées d'entreprise, lancements de produits, team building",
     },
     {
-      icon: Mic,
+      icon: UtensilsCrossed,
+      title: 'Bars & Restaurants',
+      description:
+        'Soirées à thème et ambiance musicale pour vos clients, toute la soirée',
+    },
+    {
+      icon: Sparkles,
       title: 'Animation Complète',
       description:
-        'Sonorisation, éclairage, micro-animation et ambiance garantie',
+        "Sonorisation, éclairage, machine à fumée et jets d'étincelles, ambiance garantie",
     },
   ];
 
@@ -36,17 +42,18 @@ export default function ServicesSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
           className='text-center mb-16'
         >
           <h2 className='text-4xl md:text-5xl font-bold gradient-text mb-6'>
             Mes Services
           </h2>
-          <p className='text-xl text-gray-300'>
-            Une animation complète pour tous vos événements
+          <p className='text-xl text-gray-300 max-w-3xl mx-auto'>
+            Une animation complète et professionnelle pour tous types
+            d&apos;événements. Matériel haut de gamme et expérience garantie.
           </p>
         </motion.div>
-
-        <div className='grid md:grid-cols-2 lg:grid-cols-4 gap-6'>
+        <div className='grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6'>
           {services.map((service, index) => (
             <motion.div
               key={index}

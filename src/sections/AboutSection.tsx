@@ -27,9 +27,12 @@ export default function AboutSection() {
             personnalisée pour tous vos événements. Avec du matériel
             professionnel et une playlist adaptée à votre public, je
             m&apos;assure que votre soirée soit inoubliable.
+            <br />
+            <span className='text-pink-400 font-semibold'>
+              Belfort • Montbéliard et alentours
+            </span>
           </p>
         </motion.div>
-
         <div className='grid md:grid-cols-3 gap-8'>
           {stats.map((stat, index) => (
             <motion.div
