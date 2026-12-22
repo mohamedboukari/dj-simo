@@ -39,7 +39,8 @@ export default function CompletedEventSection() {
             Jeudi 31 décembre 2026
           </p>
         </motion.div>
-
+        <img  src="/IMG_3992.JPG"  alt="Affiche  de  la  soirée  du  Nouvel  An  le  31  décembre  2026  au  Thillot"  className="block  w-full  max-w-md  h-auto  mx-auto  mb-12  rounded-3xl  shadow-2xl  border  border-amber-500/30"  loading="lazy"  />
+        
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
