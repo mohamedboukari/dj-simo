@@ -46,7 +46,7 @@ export default function CompletedEventSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className='relative'
         >
-          <div className='glass rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl shadow-amber-500/20'>
+          <div className='glass-morphism rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl shadow-amber-500/20'>
             <div className='p-8 md:p-12 text-center space-y-6'>
               <div className='text-6xl md:text-7xl'>🎆 ✨ 🥂</div>
               <div className='flex items-center justify-center gap-3 text-xl md:text-2xl font-semibold'>
